@@ -83,7 +83,7 @@ class ProductTwigExtention extends AbstractExtension
     private const HeaderLogin           = 'Block\Parts\login.twig';
     private const TopProducts           = 'Block\Parts\TopProducts.twig';
     private const RankingColor          = ['#FF8F00','#999AA4','#B43100','#696BCD','#1D1D2D'];
-    private const CleaningProductId     = 2702;
+    private const CleaningProductId     = [2702,2703];
 
 
    /**
@@ -185,7 +185,7 @@ class ProductTwigExtention extends AbstractExtension
             new TwigFunction('Headerlogin',[$this, 'setHeaderLogin']),
             new TwigFunction('getShops',[$this, 'getShops']),
             new TwigFunction('getProducts',[$this, 'getProducts']),
-            new TwigFunction('RecommendKbn',[$this->RecommendRepository, 'getRecommendKbn']),
+            new TwigFunction('RecommendKbn',[$this, 'getRecommendKbn']),
             new TwigFunction('TopProducts',[$this, 'setTopProducts']),
             new TwigFunction('NewProducts',[$this, 'setNewProducts']),
             new TwigFunction('BigSale',[$this, 'setBigSalee']),
@@ -194,17 +194,22 @@ class ProductTwigExtention extends AbstractExtension
             new TwigFunction('spCategory',[ $this, 'setspCategory']),
             new TwigFunction('RankingColor',[ $this, 'getRankingColor']),
             new TwigFunction('cleaningFlg',[ $this, 'getCleaningFlg']),
-            
-
+    
         ];
     }
+
+
+    public function getRecommendKbn(string $Kbn){
+        return $this->RecommendRepository->getRecommendKbn($Kbn);
+    }
+
 
     public function getCleaningFlg(array $OrderItems){
 
         foreach($OrderItems as $OrderItem){
            /** @var Product */
             $Product = $OrderItem->getProduct();
-            if( self::CleaningProductId == $Product->getId()){return true;}
+            if( in_array($Product->getId(), self::CleaningProductId)){return true;}
         } 
 
     return false;

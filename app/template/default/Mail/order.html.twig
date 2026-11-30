@@ -118,7 +118,7 @@
                         商品名：{{ OrderItem.product_name }}  {{ OrderItem.classcategory_name1 }}  {{ OrderItem.classcategory_name2 }}<br/>
                         {{showOption(OrderItem.getOptions(),false)|raw}}
                         数量：{{ OrderItem.quantity|number_format }}<br/>
-                         </td>
+                    </td>
                 <tr>
             {% endfor %}
             <table>
@@ -142,5 +142,4 @@
         <br>    
         </div>
     {% endif %}
-    
 {% endblock footer %}

@@ -3,9 +3,9 @@
  * @version EC=CUBE4.3系
  * @copyright 株式会社 翔 kakeru.co.jp
  * @author
- * 2026年03月09日作成
+ * 2026年11月12日作成
  *
- * app\Customize\Service\CommonService.php
+ * app\Customize\Service\ProductServics.php
  *
  *
  * 共通サービス

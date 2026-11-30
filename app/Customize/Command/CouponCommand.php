@@ -11,7 +11,7 @@
      * 1 誕生日クーポン処理
      * 2 クーポン終了処理
 	 * 
-	 *
+	 * cd /home/kendopark/www/eccube/www ; /usr/local/bin/php bin/console eccube:KendoPark.BirthdayCoupon 
 	 * 							   C= C= C= ┌(;･_･)┘ﾄｺﾄｺ
 	 ******************************************************/
 namespace Customize\Command;
@@ -27,21 +27,17 @@ use Customize\Service\CouponService;
 class CouponCommand extends Command {
 
     /* cronで実行したい名前を指定します */
-    protected static $defaultName = 'eccube:assetrouge.ColeectionFee';
+    protected static $defaultName = 'eccube:KendoPark.BirthdayCoupon';
 
     /**
      * @var CouponService;
      */
     protected $CouponService;
 
-    /**
-     * @var BimWebApiOrderService
-     */
-    protected $BimWebApiOrderService;
 
     public function __construct(
         CouponService  $CouponService
-     //   ,BimWebApiOrderService $BimWebApiOrderService
+  
      ) {
         parent::__construct();
         $this->CouponService = $CouponService;
@@ -50,7 +46,7 @@ class CouponCommand extends Command {
     }
 
     protected function configure() {
-     # $this->setDescription('Hoge Moge');
+  
     }
 
     protected function execute(InputInterface $input, OutputInterface $output)

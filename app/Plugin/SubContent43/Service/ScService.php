@@ -22,7 +22,7 @@
 	use Symfony\Component\HttpFoundation\Request;
 	use Twig\Environment as Twig;
 	use Eccube\Common\EccubeConfig;
-	use Eccube\Repository\PageRepository;
+	use Plugin\SubContent43\Repository\PageRepository;
 	use Eccube\Repository\ProductRepository;
 	use Eccube\Repository\BaseInfoRepository;
 	use Symfony\Component\Yaml\Yaml;
@@ -40,11 +40,14 @@
 	const SubContentCommonDir ='Common/';
 	const PluginDir 	= 'html/user_data/SubContent/';
 	const TextEditor	= 'TextEditor.yaml';
-	const Kigo 			= ' **';
 	const MainJs        ='js\SubContnet.js';
+	const Kigo          = '**';
     protected Twig $Twig;
 	protected EccubeConfig $Config;
-	protected PageRepository $PageRepository;
+	/**
+	 * @var PageRepository
+	 */
+	protected $PageRepository;
 	protected ?Request $Request;
 	protected $BaseInfoRepository;
 	protected $BasePath;
@@ -242,16 +245,26 @@
 
 	}
 
-	public function GetEccubeRouting($Flg = null){
+	public function GetEccubeRouting($Flg = null):array
+	{
 			
-		$Pages = $this->PageRepository->getPageList();
+		$Pages = $this->PageRepository->getCstPageList();
 
+		$Re = [];
 		foreach ($Pages as $Page){
 			if(!$Page->getId()){continue;}
+			if(preg_match('/complete|complete/',$Page->getUrl())){continue;}
 			if(!$Rout = $this->Router->getRouteCollection()->get($Page->getUrl())){continue;}
-			$Url = preg_replace('/\{.+\}/','',$Rout->getPath());
-			$Kigo = $Rout->getPath() != $Url ? self::Kigo :'';
 
+			$Kigo  = null;
+			$Url = $Rout->getPath();
+			if(preg_match('/\{.+\}/',$Url,$match)){
+				$Url  = str_replace('/\{.+\}/','',$Rout->getPath());
+			    $Kigo = ' ' . $match[0] .' ' . self::Kigo;
+				$Url  = str_replace(['{','}'],'',$Url);
+			}
+			
+		
 			if ($Flg){	
 				$Url = rtrim($Url,'/');
 			}else{
