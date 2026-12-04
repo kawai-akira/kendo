@@ -31,7 +31,7 @@
 	use Symfony\Component\Routing\RouterInterface;
 	use Plugin\SubContent43\Entity\SubContent;
 	use Doctrine\ORM\EntityManagerInterface;
-
+	use Symfony\Component\Asset\Packages;
 
 	class ScService {
 
@@ -47,15 +47,16 @@
 	/**
 	 * @var PageRepository
 	 */
-	protected $PageRepository;
+	protected PageRepository $PageRepository;
 	protected ?Request $Request;
-	protected $BaseInfoRepository;
+	protected BaseInfoRepository $BaseInfoRepository;
 	protected $BasePath;
 	protected $BaseInfo;
-	protected $ProductRepository;
-	protected $SubContent;
+	protected ProductRepository $ProductRepository;
+	protected Subcontent $SubContent;
 	protected EccubeConfig $EccubeConfig;
 	protected RouterInterface $Router;
+	protected Packages $Packages;
 	protected string $ImagePath ;
 	protected string $ImageRoot;
 	protected string $CommonPath;
@@ -73,6 +74,7 @@
 							   ,EccubeConfig $EccubeConfig
 							   ,RouterInterface $RouterInterface
 							   ,EntityManagerInterface $EntityManager
+							   ,Packages $Packages
 	
 	){
 
@@ -87,6 +89,7 @@
 		$this->CommonPath = $this->GetConfig('Plugin_SubContent_Image_Dir').'/'.self::SubContentCommonDir;
 		$this->Router     = $RouterInterface;
 		$this->em = $EntityManager;
+		$this->Packages = $Packages;
 
 
 	}
@@ -165,7 +168,9 @@
 	public function getThumbUrl(SubContent $SubContent): ?string
 	{
 	
-		    if(!$Thumb = $SubContent->getThumbnail()){return '';}
+		    if(!$Thumb = $SubContent->getThumbnail()){
+				return  $this->Packages->getUrl('assets/img/common/kndopark.png', 'user_data');
+			}
 			
 			return $this->getBasePath().'/'.self::PluginDir .self::SubContentImageDir .$SubContent->getId().'/' . $Thumb;
 	}
