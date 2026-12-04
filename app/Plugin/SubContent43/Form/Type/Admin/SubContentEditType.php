@@ -78,7 +78,9 @@ class SubContentEditType extends AbstractType
     {
 
        
-        
+        $holders =$this->ScService->GetYaml('KenjoyCategorys.yaml',true,$this->ScService->GetConfig('Customize_Yaml_dir'));
+        $holders['店舗Shop']='shop';
+        $holders['カテゴリーCategory']='category';
         
         $TextareaDef = $this->ScService->GetConfig('Plugin_SubContent_Textarea_def');
         $builder
@@ -115,7 +117,7 @@ class SubContentEditType extends AbstractType
             ])
             ->add('holder', ChoiceType::class, [
                 'required' => false,
-                'choices' =>  $this->ScService->GetYaml('KenjoyCategorys.yaml',true,$this->ScService->GetConfig('Customize_Yaml_dir')),
+                'choices' =>  $holders,
                 'multiple' => false,
                 'expanded' => false,
                 'placeholder' => '選択してください',

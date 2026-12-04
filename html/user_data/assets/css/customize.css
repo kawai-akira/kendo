@@ -215,7 +215,7 @@ a{
     color: black;
     background: none;
     top:20px;
-    right:20px;
+    right:3px;
     left: auto;
     z-index:1000;
   
@@ -686,10 +686,10 @@ width: 63%;
 /*トップページボタン*/
 .ec-blockTopBtn
 {
-    width: 80px;
-    height: 80px;
-    bottom: 120px;
-    right:30px;
+    width: 50px;
+    height: 50px;
+    bottom: 90px;
+    right:3px;
     line-height: 40px;
     opacity: 1;
     background-color: transparent; 
@@ -700,10 +700,10 @@ width: 63%;
 .blockLineBtn{
     display: none;
     position: fixed;
-    width: 80px;
-    height: 80px;
+    width: 50px;
+    height: 50px;
     bottom: 30px;
-    right:30px;
+    right:3px;
     cursor: pointer;
 }
 .blockLineBtn img{
@@ -1033,6 +1033,9 @@ width: 63%;
     #header_inner .center-block P{
         display: inline;
     }
+    .br576{
+        display: none;
+    }
 }
 
 @media only screen and (min-width: 768px){
@@ -1138,7 +1141,18 @@ width: 63%;
     }
     #page_product_detail .product_scroll_button button{
        max-width: 140px;
-
+    }
+    .ec-blockTopBtn
+    {
+        width: 80px;
+        height: 80px;
+        bottom: 120px;
+        right:30px;
+}
+    .blockLineBtn{
+        width: 80px;
+        height: 80px;
+        right:30px;
     }
  }
 @media only screen and (min-width: 992px){

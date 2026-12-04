@@ -334,20 +334,31 @@ class ProductTwigExtention extends AbstractExtension
             if(!$Info = $this->em->getRepository(SubContent::class)->GetSubContentPart('category',$Path->getId())){return ;};
         }
         $urlFlg = 0;
+        $ShopInfo = null;
         $SubContent = null;
         if('shop' == $Flg){
+
             if($ShopUrl = $Shop->getShopUrl()){
                 $urlFlg = preg_match('/^http:\/\/+.$/',$ShopUrl) ? 1:2;
             }
             if(2 == $urlFlg){
                 $SubContent =$this->SubContentRepository->getSubContentCompoPage('kenjoy',$ShopUrl);
             }
+            
+            if(!$ShopInfo = $this->SubContentRepository->getSubContentCompoPage('shop',$Shop->getId(),1)){
+                if( 0 == $urlFlg){
+                    $Flg = null;
+                } 
+            }
+
+
         }
         return $this->Twig->render(self::ProductListInfoTwig, [
             'Flg' => $Flg, 
             'Info' => $Info,
             'Shop' => $Shop,
             'urlFlg' => $urlFlg,
+            'shopInfo' => $ShopInfo ,
             'SubContent' =>$SubContent, 
         ]);
 

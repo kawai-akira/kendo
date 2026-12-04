@@ -208,6 +208,7 @@
 
    $(function() {
     {% if true == Product.ProductOption() %}
+    if($(window).innerWidth() > 767){ 
       $(window).on('scroll resize', function() {
         const scroll = $(this).scrollTop();       // 現在のスクロール量
         const windowHeight = $(this).height();    // ブラウザの画面の高さ
@@ -224,8 +225,8 @@
             $button.fadeOut();
         }
         });
-
         $(window).trigger('scroll');
+    }
     {% endif %}
     {# エラーがある場合 スクロールする　 #}    
     var $error = $('.invalid-feedback').first();

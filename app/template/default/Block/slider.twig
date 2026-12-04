@@ -7,7 +7,7 @@
  # app\template\default\Block\slider.twig
  #
  # 
- #
+ #  縦横1400PX　560PX
  #
  #
  #                                                  ≡≡≡┏(＾o＾)┛
@@ -74,10 +74,15 @@
             <a href="{{url('homepage')}}">
                 <img src="{{ asset('assets/img/Slider/kndopark.png', 'user_data')}}" alt="KENDO PARK 剣道具・防具通販">
             </a>
-        </div> 
+        </div>
+        {% if date() < date('2027-01-01 00:00:00') %}
+        <div class="item">
+            <img src="{{ asset('assets/img/Slider/campaign.png', 'user_data')}}" alt="リニュ－アルキャンペーン">
+        </div>
+        {% endif %}
         <div class="item">
             <a href="{{url('product_list')}}?shop=51">
-                <img src="{{ asset('assets/img/Slider/NotForSale.jpeg', 'user_data')}}" height="500" alt="全日本剣道道場連非売品">
+                <img src="{{ asset('assets/img/Slider/NotForSale.jpeg', 'user_data')}}" alt="全日本剣道道場連非売品">
             </a>
         </div> 
         <div class="item">

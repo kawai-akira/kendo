@@ -122,19 +122,25 @@ class SubContentRepository extends AbstractRepository
     public function getSubContentCompoPage(string $Holder, string $Parameter, $kbn = 0){
 
 
-        if(!$Config = $this->getEntityManager()->getRepository(Config::class)->GetConfig($Holder)){return null;}
-
+                           
         $qb = $this->createQueryBuilder('s')
             ->select('s')
             ->where('s.visible = :Visible')
             ->setParameter('Visible',true)
-            ->andWhere('s.Config = :Config')
-            ->setParameter('Config',$Config)
             ->andWhere('s.kbn = :kbn')
             ->setParameter('kbn', $kbn)
             ->andWhere('s.parameter = :Parameter')
             ->setParameter('Parameter',$Parameter);
         
+        if($kbn == 0){                    
+            if(!$Config = $this->getEntityManager()->getRepository(Config::class)->GetConfig($Holder)){return null;}    
+            $qb->andWhere('s.Config = :Config')
+               ->setParameter('Config',$Config);
+        }else{
+
+               $qb->andWhere('s.holder = :Holder')
+                  ->setParameter('Holder',$Holder);
+        }
         try{
       
           $SubContent = $qb->getQuery()
@@ -145,9 +151,6 @@ class SubContentRepository extends AbstractRepository
             return null;
              
         }                   
-
-
-
     }                        
 
 

@@ -1,0 +1,214 @@
+{#
+ # EC-CUBE4.3 TWIG
+ # 株式会社 翔 kakeru.co.jp
+ #
+ # 2026年05月10日作成
+ #
+ # app\Plugin\SubContent43\Resource\template\admin\List.twig
+ #
+ #
+ # サブコンテンツ検索
+ #
+ #
+ #
+ #                                                  ≡≡≡┏(＾o＾)┛
+ ##############################################################}
+{% extends '@admin/default_frame.twig' %}
+
+{% set menus = ['SubContent', 'SubContent_Search_List'] %}
+
+{% block title %}{{ 'SubContent_Management'|trans }}{% endblock %}
+{% block sub_title %}{{ 'SubContent_List_Name'|trans }}{% endblock %}
+
+{% block stylesheet %}
+    <style type="text/css">
+    .c-outsideBlock{
+       margin-left: 15px;
+    }
+    </style>
+{% endblock %}
+
+
+
+{% block main %}
+<div class="c-outsideBlock mb-5">
+    <form name="search_form" id="search_form" method="post" action="">
+    {{ form_widget(searchForm._token) }}
+            <div class="row mb2">
+                <div class="col-6">
+                    <div class="col-11">
+                                <p>{{ form_label (searchForm.Search_Title) }}</p>
+                                <div class="col-11">
+                                    {{ form_widget(searchForm.Search_Title) }}
+                                    {{ form_errors(searchForm.Search_Title) }}
+                                </div>
+                    </div>
+                </div>
+                <div class="col-6">
+                    <div class="mb-2">
+                            <p>ページ</p>
+                            <div class="col-11">
+                               {{ form_widget(searchForm.Search_Holder) }}
+                               {{ form_errors(searchForm.Search_Holder) }}
+                            </div>
+                    </div>
+                </div> 
+            </div>
+            <div class="d-inline-block mb-3" data-bs-toggle="collapse" href="#searchDetail"
+                             aria-expanded="false" aria-controls="searchDetail"><a><i
+                                        class="fa fa-plus-square-o fw-bold me-1"></i><span
+                                        class="fw-bold">{{ 'admin.common.search_detail'|trans }}</span></a>
+            </div>
+
+            <div class="c-subContents ec-collapse collapse" id="searchDetail">
+               <div class="row justify-content-start">
+                    <div class="col-6">
+                        <div class="col-11">
+                            <p>ID</p>
+                            <div class="col-11">
+                               {{ form_widget(searchForm.Search_Id) }}
+                               {{ form_errors(searchForm.Search_Id) }}
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="mb-2">
+                            <p>{{ 'SubContent_Parameter'|trans }}</p>
+                             <div class="col-11">
+                               {{ form_widget(searchForm.Search_Parameter) }}
+                               {{ form_errors(searchForm.Search_Parameter) }}
+                              </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row justify-content-start">
+                    <div class="col-6">
+                        <div class="col-11">
+                            <p>{{ form_label (searchForm.Search_kbn) }}</p>
+                            <div class="col-11">
+                               {{ form_widget(searchForm.Search_kbn,{'label_attr': {'class': 'radio-inline'}}) }}
+                               {{ form_errors(searchForm.Search_kbn) }}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        <div class="row" style="margin-left:20px;">
+                <div class="col-6">
+                <button type="submit" class="btn btn-ec-conversion px-5">{{ 'admin.common.search'|trans }}</button>
+                {% if pagination %}
+                    <span class="font-weight-bold ml-2">{{ 'admin.common.search_result'|trans({'%count%':pagination.totalItemCount}) }}</span>
+                {% endif %}
+                </div>
+                <div class="col-3">
+                <a href="{{ url('Plugin_Admin_SubContent_List') }}" class="btn btn-ec-conversion px-5">リセット</a>
+                </div>
+        </div>
+    </form>    
+</div>
+<div class="c-contentsArea__cols">
+    <div class="c-primaryCol">
+        {% if pagination and pagination.totalItemCount %}
+             <div class="row justify-content-between mb-2">
+                    <div class="col-6">
+                        <div class="row justify-content-md-center mb-4">
+                                    {% if pagination.totalItemCount > 0 %}
+                                        {% include "@SubContent43/admin/Parts/pager.twig" with { 'pages' : pagination.paginationData, 'routes' : 'Plugin_Admin_SubContent_Page' } %}             
+                                    {% endif %}
+                        </div>
+                    </div>
+
+                        <div class="col-5 text-right">
+                                {#Dropdown page count#}
+                                <div class="d-inline-block mr-2">
+                                    <select class="custom-select" onchange="location = this.value;">
+                                        {% for pageMax in pageMaxis %}
+                                            <option {% if pageMax.name == page_count %} selected {% endif %}
+                                                    value="{{ path('Plugin_Admin_SubContent_Page', {'page_no': 1, 'page_count': pageMax.name }) }}">
+                                                {{ 'admin.common.count'|trans({ '%count%': pageMax.name }) }}</option>
+                                        {% endfor %}
+                                    </select>
+                                </div>
+                        </div>
+                </div>
+
+
+            <div class="card rounded border-0 mb-4 d-block">
+                <div class="card-body p-0">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th class="border-top-0 pt-2 pb-3 pl-3 text-nowrap">サブコンテンツID</th>
+                                <th class="border-top-0 pt-2 pb-3">タイトル</th>
+                                <th class="border-top-0 pt-2 pb-3">区分</th>
+                                <th class="border-top-0 pt-2 pb-3">ページ・ホルダー</th>
+                                <th class="border-top-0 pt-2 pb-3">パラメーター</th>
+                                <th class="border-top-0 pt-2 pb-3">&nbsp;</th>
+                                <th class="border-top-0 pt-2 pb-3 pr-3">削除</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                        {% for SubContent in pagination %}
+                            <tr id="ex-SubContent-{{ SubContent.id }}">
+                                <td class="align-middle pl-3"><a href="{{ url('Plugin_Admin_SubContent_Edit', { 'id': SubContent.id}) }}">{{ SubContent.id }}</a></td>
+                                <td class="align-middle"><a href="{{ url('Plugin_Admin_SubContent_Edit', { 'id': SubContent.id}) }}">{{ SubContent.title }}</a></td>
+                                <td class="align-middle"><a href="{{ url('Plugin_Admin_SubContent_Edit', { 'id': SubContent.id}) }}">{{ Kbns[SubContent.kbn] }}</a></td>
+                                <td class="align-middle"><a href="{{ url('Plugin_Admin_SubContent_Edit', { 'id': SubContent.id}) }}">{% if SubContent.kbn==1 %}{{SubContent.holder}}{% elseif  SubContent.Config is not null %}{{ SubContent.Config.holder }}{% endif %}</a></td>
+                                <td class="align-middle"><a href="{{ url('Plugin_Admin_SubContent_Edit', { 'id': SubContent.id}) }}">{{ SubContent.parameter }}</a></td>
+                                <td class="align-middle"></td>
+                                <td class="align-middle">
+                                    <div class="px-1 d-inline-block" data-tooltip="true" data-placement="top" title="{{ 'admin.common.delete'|trans }}">
+                                        <a class="btn btn-ec-actionIcon" data-toggle="modal" data-target="#discontinuance-{{ SubContent.id }}">
+                                            <i class="fa fa-close fa-lg text-secondary" aria-hidden="true"></i>
+                                        </a>
+                                    </div>
+                                    <div class="modal fade" id="discontinuance-{{ SubContent.id }}" tabindex="-1" role="dialog" aria-labelledby="discontinuance" aria-hidden="true">
+                                    <div class="modal-dialog" role="document">
+                                    <div class="modal-content">
+                                        <div class="modal-header">
+                                            <h5 class="modal-title font-weight-bold">{{ 'admin.common.delete_modal__title'|trans }}</h5>
+                                                <button class="close" type="button" data-dismiss="modal" aria-label="Close">
+                                                    <span aria-hidden="true">×</span>
+                                                </button>
+                                        </div>
+                                        <div class="modal-body text-left">
+                                                                <p class="text-left">
+                                                                    {% set mseeage = 'ID:' ~ SubContent.id ~ ' ' ~ SubContent.title %}
+                                                                    {{ 'admin.common.delete_modal__message'|trans({ '%name%' : mseeage }) }}
+                                                                </p>
+                                        </div>
+                                        <div class="modal-footer">
+                                            <button class="btn btn-ec-sub" type="button" data-dismiss="modal">
+                                                {{ 'admin.common.cancel'|trans }}
+                                            </button>
+                                                <a href="{{ url('admin_SubContent_delete', {'id' : SubContent.id}) }}" class="btn btn-ec-delete"{{ csrf_token_for_anchor() }} data-method="delete" data-confirm="false">
+                                                    {{ 'admin.common.delete'|trans }}
+                                                </a>
+                                        </div>
+                                      
+                                    </div>
+                                </td>
+                            </tr>
+                        {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        {% else %}
+            <div class="text-center text-muted mb-4 h5">{{ 'admin.common.search_no_result'|trans }}</div>
+            <div class="text-center text-muted">{{ 'admin.common.search_try_change_condition'|trans }}</div>
+            <div class="text-center text-muted">{{ 'admin.common.search_try_advanced_search'|trans }}</div>
+        {% endif %}
+    </div>
+
+</div>
+{% endblock %}
+{% block javascript %}
+{% if ShowFlg %}
+    <script>
+    $(function () {
+        $('#searchDetail').show();
+    });
+    </script>
+{% endif %}
+{% endblock javascript %}

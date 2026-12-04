@@ -43,32 +43,34 @@
 }
 </style>
 <div id="product_list_info_area" >
-{% if 'category'==Flg %}
+{% if 'category'== Flg %}
    <div class="category_info">
       <h2 class="header-line01">{{Info.title}}</h2>
       {{ Info.html|raw}}
    <div>
 {% endif %}
 {% if 'shop' == Flg %}
-      <div class="shop_info">
+    <div class="shop_info">
          <h2 class="header-line01">{{Shop.ShopName}}</h2>
-            <div class="info mb-5">
-                {{ SC_PartsId(Shop.id,true)|raw }}
+           	{% if shopInfo is not null %}
+               <div class="info mb-5">
+                  <h2>{{ shopInfo.Title|raw}}</h2> 
+             	   <div>{{ shopInfo.html|raw}}</div>
+               </div>
+	        {% endif %}
+        </div>
+        {% if 1 == urlFlg %}
+            <div class="link">
+                <a href="{{ Shop.ShopUrl}}" target="_blank">{{Shop.ShopName}}</a> 
             </div>
-         
-            
-            {% if 1 == urlFlg %}
-               <div class="link">
-                  <a href="{{ Shop.ShopUrl}}" target="_blank">{{Shop.ShopName}}</a> 
-               </div>
-            {% elseif 2 == urlFlg and SubContent is not null %}
-               <div class="link">
-                  <a href="{{url('Plugin_SubContent_Kenjoy',{'cd': Shop.ShopUrl })}}" target="_blank">
-                     <p>▼{{Shop.ShopName}}のインタビュー記事へ！！ ▼</p>
-                      <span>{{SubContent.Title}}</span>
-                  </a> 
-               </div>
-            {% endif %}
-      <div>
+        {% elseif 2 == urlFlg and SubContent is not null %}
+            <div class="link">
+                <a href="{{url('Plugin_SubContent_Kenjoy',{'cd': Shop.ShopUrl })}}" target="_blank">
+                    <p>▼{{Shop.ShopName}}のインタビュー記事へ！！ ▼</p>
+                        <span>{{SubContent.Title}}</span>
+                 </a> 
+            </div>
+        {% endif %}
+    <div>
 {% endif %}  
 </div>
