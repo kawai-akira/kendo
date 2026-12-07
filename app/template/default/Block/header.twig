@@ -24,6 +24,29 @@
         <p class="box01"><span>20,000円</span>以上のご購入で送料無料#同一武道具店内商品</p>
     </div>
     {% if date() < date('2027-01-01 00:00:00') %}
-        <div style="font-size:22px;color:#000;text-align:center;"><p>リュニュ―アルキャンペン <br class="br576"><span style="color: #b80000;">全品5％OFF</span>12月31日まで</p></div>
+    <style>
+        .RenewalCampaign{
+            font-size:16px;
+            font-weight:bold;
+            color:#000;
+            text-align:center;
+            background-color: #fff;
+            padding:10px 0 ;
+        }
+        #header-container{
+            padding-bottom:0;
+        }
+        @media only screen and (min-width: 576px){
+            .RenewalCampaign{
+                font-size:22px;
+            }
+        }
+        @media only screen and (min-width: 510px){
+            .RenewalCampaign{
+                font-size:18px;
+            }
+        }    
+    </style>
+        <div class="RenewalCampaign"><p>リュニュ―アルキャンペン<span style="color: #b80000;">全品5％OFF</span>12月31日まで</p></div>
     {% endif %}
 </div>  

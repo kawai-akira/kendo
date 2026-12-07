@@ -25,14 +25,14 @@
             <div class="item">
                 <a href="{{ url('mypage') }}">
                     <img src="{{ asset('assets/img/common/mypage.png', 'user_data')}}" alt="マイページ">
-                    <span class="ec-headerNav__itemLink">{{ 'マイページ'|trans }}</span>
+                    {#<span class="ec-headerNav__itemLink">{{ 'マイページ'|trans }}</span>#}
                 </a>
             </div>
             <div class="item logout">
                 <a href="{{ url('logout') }}">
                     {#<i class="ec-headerNav__itemIcon fas fa-lock fa-fw"></i> #}
-                    <img src="{{ asset('assets/img/common/logout.png', 'user_data')}}" alt="新規会員登録">
-                    <span class="ec-headerNav__itemLink">{{ 'ログアウト'|trans }}</span>
+                    <img src="{{ asset('assets/img/common/logout.png', 'user_data')}}" alt="ログアウト">
+                    {#<span class="ec-headerNav__itemLink">{{ 'ログアウト'|trans }}</span>#}
                 </a>
             </div>
         {% else %}
@@ -40,14 +40,13 @@
             <a href="{{ url('entry') }}">
                 {#<i class="ec-headerNav__itemIcon fas fa-user fa-fw"></i>#}
                 <img src="{{ asset('assets/img/common/entry.png', 'user_data')}}" alt="新規会員登録">
-                <span class="ec-headerNav__itemLink">{{ '新規会員登録'|trans }}</span>
+                {#<span class="ec-headerNav__itemLink">{{ '新規会員登録'|trans }}</span>#}
             </a>
         </div>
         <div class="item">
             <a href="{{ url('mypage_login') }}">
-                {#<i class="ec-headerNav__itemIcon fas fa-lock fa-fw"></i>#}
                 <img src="{{ asset('assets/img/common/login.png', 'user_data')}}" alt="ログイン">
-                <span class="ec-headerNav__itemLink">{{ 'ログイン'|trans }}</span>
+                {#<span class="ec-headerNav__itemLink">{{ 'ログイン'|trans }}</span>#}
             </a>
         </div>
         {% endif %}
@@ -55,11 +54,17 @@
             <div class="item favorite">
                 <a href="{{ url('mypage_favorite') }}">
                 <img src="{{ asset('assets/img/common/favorite.png', 'user_data')}}" alt="お気に入り">
-                {#    <i class="ec-headerNav__itemIcon fas fa-heart fa-fw"></i>#}
-                    <span class="ec-headerNav__itemLink">{{ 'お気に入り'|trans }}</span>
+                {#<span class="ec-headerNav__itemLink">{{ 'お気に入り'|trans }}</span>#}
                 </a>
             </div>
         {% endif %}
+        <div class="item cart ">
+            {{ include('Block/cart.twig') }}
+
+
+        </div>
+
     </div>
+
 </div>
 

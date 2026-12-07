@@ -80,6 +80,14 @@ a{
     font-size: 22px;
 }
 
+.ec-headerNaviRole__nav {
+    display: none;
+}
+
+.ec-headerRole__cart .ec-cartNaviWrap{
+    display:none ; 
+}
+
 .ec-headerNaviRole__right .login_area{
     width:100%;
     display: flex;
@@ -295,7 +303,7 @@ a{
  
 }
 .movile_nav_header .head .item{
-    width:33%;
+    width:25%;
     text-align: center;
     color:#000;
     font-weight: 600;
@@ -1007,7 +1015,10 @@ width: 63%;
 #product_review_area .recommend_average{
     color:#F3B943 !important;
 }
-
+.ec-orderDelivery__actions .ec-select__delivery,
+.ec-orderDelivery__actions .ec-select__time{
+  display: none;
+}
 
 @media only screen and (min-width: 420px){
     .ec-headerNaviRole__right .login_area{
@@ -1015,7 +1026,6 @@ width: 63%;
     }
 }
 @media only screen and (min-width: 510px){
-
     .footer_container .footer_logo_area .social_media{
         display: flex;
         /*gap: 20px;*/
@@ -1043,13 +1053,21 @@ width: 63%;
     .ec-layoutRole .ec-layoutRole__contents{
         display: flex;
     }
-    .headerNaviRole_left{
-        padding-top: 10px ;
-        margin-left: 10px ;
+    .ec-headerNaviRole__nav {
+    display: block;
+    }
+    
+    .ec-headerRole__cart .ec-cartNaviWrap{
+        display:inline-block ; 
     }
     #header-container .center-block{
         display: none;
     }
+    .headerNaviRole_left{
+        padding-top: 10px ;
+        margin-left: 10px ;
+    }
+
     #header-container #header_inner{
         display: flex;
     }
