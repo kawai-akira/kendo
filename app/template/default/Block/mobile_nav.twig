@@ -59,8 +59,9 @@
             </div>
         {% endif %}
         <div class="item cart ">
-            {{ include('Block/cart.twig') }}
-
+            <a href="{{url('cart')}}">
+                {{ include('Block/cart.twig') }}
+            </a>
 
         </div>
 

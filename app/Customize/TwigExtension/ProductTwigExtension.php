@@ -5,7 +5,7 @@
  * @author
  * 2026年08月27日作成
  *
- * app\Customize\TwigExtention\ProductTwigExtention.php
+ * app\Customize\TwigExtension\ProductTwigExtension.php
  *
  * TWIG 
  *
@@ -14,7 +14,7 @@
  *                             C= C= C= ┌(;･_･)┘ﾄｺﾄｺ
  ******************************************************/
 
-namespace Customize\TwigExtention;
+namespace Customize\TwigExtension;
 
 use Carbon\Carbon;
 use Customize\Form\Type\ItemOptionType;
@@ -43,7 +43,7 @@ use Customize\Repository\ProductRepository;
 use Customize\Repository\Plugin\ProductReviewRepository;
 use HTMLPurifier_AttrDef_HTML_Class;
 
-class ProductTwigExtention extends AbstractExtension
+class ProductTwigExtension extends AbstractExtension
 {
     private const ItemDetail      = 'Product/Parts/ItemDetailArea.twig';
     private const SexTwig         = 'Product/Parts/SexForm.twig';

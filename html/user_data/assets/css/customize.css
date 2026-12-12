@@ -66,26 +66,28 @@ a{
     margin: 0 auto; 
     width: 70%;     
 }
+ 
 #header-container .amount{
     font-weight: bold;
     text-align: center;
 }
 #header-container .amount p{
     color:#000;
+ 
 }
 #header-container .amount span{    
     color :#b80000;
 }
 #header-container .amount .box01{
-    font-size: 22px;
+    font-size: 16px;
 }
 
 .ec-headerNaviRole__nav {
     display: none;
 }
-
 .ec-headerRole__cart .ec-cartNaviWrap{
-    display:none ; 
+
+   display:none ;
 }
 
 .ec-headerNaviRole__right .login_area{
@@ -834,25 +836,23 @@ width: 63%;
 
 /* サムネイル　*/
 .kenjoy_area .headerText{
-    display:flex;
     width:100%;
-    flex-direction: row-reverse;
 }
 
 .kenjoy_area .headerText div{
-    width:69%;
+    width:98%
     font-size:14px;
-    margin-right:20px;
+    /*margin-right:20px;*/
 }
 
 .kenjoy_area .headerText div.thumb{
-    width:30%
-}
-.kenjoy_area .headerText div.thumb img{
     width:98%
 }
+.kenjoy_area .headerText div.thumb img{
+    width:100%
+}
 .kenjoy_area {
-    padding: 10px 30px;
+    padding: 10px 5px;
     margin-top:10px;
 }
 .kenjoy_area li{ 
@@ -956,12 +956,18 @@ width: 63%;
 #kenjoyCategorys ul.inner{
     padding-left: 10px;
     margin-bottom: 30px;
+    flex-wrap: wrap;
+    display: flex;
 }
 #kenjoyCategorys .inner li{
     margin-bottom:5px; ;
+    width:50%;
+}
+#kenjoyCategorys .inner li.button{
+    width:100%;
 }
 #kenjoyCategorys .inner a{
-    font-size: 18px;
+    font-size: 16px;
 }
 #kenjoyCategorys .inner a span{
     padding: 2px 6px;
@@ -995,8 +1001,8 @@ width: 63%;
 }
 .kenjoy_page .ec-layoutRole__header{
     position: fixed;
-    top: 0;             /* 上部に固定 */
-    width: 100%      /* ヘッダーの幅を指定 */
+    top: 0;           
+    width: 100%     
 }
 .kenjoy_page .ec-layoutRole__contentTop{
     margin-top: 250px;
@@ -1044,6 +1050,9 @@ width: 63%;
     #header_inner .center-block P{
         display: inline;
     }
+    #header-container .amount .box01{
+        font-size:24px;
+    }
     .br576{
         display: none;
     }
@@ -1058,7 +1067,7 @@ width: 63%;
     }
     
     .ec-headerRole__cart .ec-cartNaviWrap{
-        display:inline-block ; 
+       display:inline-block ; 
     }
     #header-container .center-block{
         display: none;
@@ -1173,6 +1182,31 @@ width: 63%;
         height: 80px;
         right:30px;
     }
+    .br760{
+        display: none;
+    }
+    .kenjoy_area {
+         padding: 10px 30px;
+        margin-top:75px;
+    }
+    .kenjoy_area .headerText{
+    display:flex;
+    flex-direction: row-reverse;
+    }
+    .kenjoy_area .headerText div{
+    width:69%;
+    margin-right:20px;
+    }
+
+    .kenjoy_area .headerText div.thumb{
+        width:30%
+    }
+    #kenjoyCategorys .inner li{
+        width: 100%;
+    } 
+    #kenjoyCategorys .inner a{
+        font-size: 16px;
+    }
  }
 @media only screen and (min-width: 992px){
    .headerNaviRole_left{
@@ -1233,7 +1267,7 @@ width: 63%;
     #SubContent_part6 h2 br{
         display: none;
     }
-}   
+  
 @media only screen and (min-width: 1200px){
     #header-container .delivery_free_amount{
     display: none;

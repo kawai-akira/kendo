@@ -5,7 +5,7 @@
    * @author
    * 2026年09月19日作成
    *
-   * app\Customize\Entity\Master\Recommendkbn.php
+   * app\Customize\Entity\Master\RecommendKbn.php
    *
    *
    * 

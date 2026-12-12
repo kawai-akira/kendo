@@ -5,7 +5,7 @@
  * @author
  * 2026年08月27日作成
  *
- * app\Customize\TwigExtention\breadcrumbListTwigExtention.php
+ * app\Customize\TwigExtension\breadcrumbListTwigExtension.php
  *
  * TWIG 
  * 
@@ -14,7 +14,7 @@
  *                             C= C= C= ┌(;･_･)┘ﾄｺﾄｺ
  ******************************************************/
 
-namespace Customize\TwigExtention;
+namespace Customize\TwigExtension;
 
 use Twig\Extension\AbstractExtension;
 use Twig\TwigFunction;
@@ -27,7 +27,7 @@ use Eccube\Entity\Page;
 use Customize\Entity\Shop;
 use Customize\Service\CommonService;
 
-class breadcrumbListTwigExtention extends AbstractExtension
+class breadcrumbListTwigExtension extends AbstractExtension
 {
 
     private const breadcrumbListTwig ='Block/Parts/breadcrumbList.twig';
